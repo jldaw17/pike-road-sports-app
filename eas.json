@@ -321,6 +321,22 @@
         "simulator": true
       }
     },
+    "mount-st-mary": {
+      "extends": "production",
+      "env": {
+        "APP_VARIANT": "mount-st-mary",
+        "EXPO_PUBLIC_SCHOOL_SLUG": "mount-st-mary",
+        "EXPO_PUBLIC_EAS_PROJECT_ID": "93b99bb6-7c75-412d-a667-263977a46c66"
+      }
+    },
+    "mount-st-mary-simulator": {
+      "extends": "ios-simulator-development",
+      "env": {
+        "APP_VARIANT": "mount-st-mary",
+        "EXPO_PUBLIC_SCHOOL_SLUG": "mount-st-mary",
+        "EXPO_PUBLIC_EAS_PROJECT_ID": "93b99bb6-7c75-412d-a667-263977a46c66"
+      }
+    },
     "hickory": {
       "channel": "production",
       "autoIncrement": true,
@@ -340,6 +356,7 @@
     "comer": {},
     "fayetteville": {},
     "childersburg": {},
-    "bishop-gorman": {}
+    "bishop-gorman": {},
+    "mount-st-mary": {}
   }
 }

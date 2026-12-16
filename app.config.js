@@ -159,6 +159,23 @@ const VARIANT_CONFIGS = {
     icon: './assets/variants/bishop-gorman/bishop-gorman-app-icon.png',
     easProjectId: 'c6d70f8f-8dff-4f73-8977-217393ec1f74',
   },
+  'mount-st-mary': {
+    schoolSlug: 'mount-st-mary',
+    name: 'Mount St. Mary Rockets',
+    iosDisplayName: 'Go Rockets',
+    androidDisplayName: 'Go Rockets',
+    appVersion: '1.0.0',
+    slug: 'mount-st-mary-athletics',
+    scheme: 'mountstmaryathletics',
+    iosBundleIdentifier: 'com.athleticos.mountstmary',
+    androidPackage: 'com.athleticos.mountstmary',
+    easProjectId: '93b99bb6-7c75-412d-a667-263977a46c66',
+    icon: './assets/variants/mount-st-mary/app-icon.png',
+    androidAdaptiveIcon: {
+      foregroundImage: './assets/variants/mount-st-mary/app-icon.png',
+      backgroundColor: '#063B96',
+    },
+  },
   hickory: {
     schoolSlug: 'hickory',
     name: 'Hickory Athletics',
@@ -185,7 +202,7 @@ function resolveVariantKey() {
   }
 
   throw new Error(
-    'Missing APP_VARIANT for this build. Set APP_VARIANT to one of: pike-road, pellcity, athleticos, recruitos, gamedayos, sylacauga, hoover, wetumpka, opelika, prattville, campbell, comer, fayetteville, childersburg, bishop-gorman, hickory.'
+    `Missing APP_VARIANT for this build. Set APP_VARIANT to one of: ${Object.keys(VARIANT_CONFIGS).join(', ')}.`
   );
 }
 
@@ -240,6 +257,11 @@ function resolveEasProjectId(variantConfig) {
       ''
   ).trim();
 
+  if (variantConfig.appVariant === 'mount-st-mary' && envProjectId &&
+      envProjectId !== variantConfig.easProjectId) {
+    throw new Error('Mount St. Mary requires its own verified EAS project ID.');
+  }
+
   return envProjectId || variantConfig.easProjectId || '';
 }
 
@@ -276,6 +298,9 @@ module.exports = () => {
     schoolSlug: variantConfig.schoolSlug,
     appVariant: variantConfig.appVariant,
   };
+  if (variantConfig.androidDisplayName) {
+    plugins.push(['./plugins/with-android-display-name', variantConfig.androidDisplayName]);
+  }
 
   const resolvedProjectId = resolveEasProjectId(variantConfig);
   const resolvedUpdatesUrl = resolvedProjectId
@@ -319,6 +344,7 @@ module.exports = () => {
     android: {
       ...(baseExpoConfig.android || {}),
       ...(variantConfig.androidPackage ? { package: variantConfig.androidPackage } : {}),
+      ...(variantConfig.androidAdaptiveIcon ? { adaptiveIcon: variantConfig.androidAdaptiveIcon } : {}),
       ...(variantConfig.googleServicesFile
         ? { googleServicesFile: variantConfig.googleServicesFile }
         : {}),

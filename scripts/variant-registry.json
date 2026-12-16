@@ -119,5 +119,17 @@
     "easProjectId": "c6d70f8f-8dff-4f73-8977-217393ec1f74",
     "updatesUrl": "https://u.expo.dev/c6d70f8f-8dff-4f73-8977-217393ec1f74",
     "launchable": true
+  },
+  "mount-st-mary": {
+    "variant": "mount-st-mary",
+    "schoolSlug": "mount-st-mary",
+    "appSlug": "mount-st-mary-athletics",
+    "scheme": "mountstmaryathletics",
+    "iosBundleIdentifier": "com.athleticos.mountstmary",
+    "androidPackage": "com.athleticos.mountstmary",
+    "easProjectId": "93b99bb6-7c75-412d-a667-263977a46c66",
+    "updatesUrl": "https://u.expo.dev/93b99bb6-7c75-412d-a667-263977a46c66",
+    "appVersion": "1.0.0",
+    "launchable": true
   }
 }

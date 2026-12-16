@@ -55,6 +55,10 @@ function getVariantRecord(registry, variant) {
     );
   }
 
+  if (record.launchable === false) {
+    fail(`Variant "${normalizedVariant}" is pending activation.`);
+  }
+
   if (record.launchable && !record.easProjectId) {
     fail(`Variant "${normalizedVariant}" is launchable but missing easProjectId in variant-registry.json.`);
   }
@@ -124,6 +128,15 @@ function runExpoConfigValidation(record, expectedEnv) {
   const expoConfig = parsed.expo || parsed;
   const expectedUpdatesUrl = `https://u.expo.dev/${record.easProjectId}`;
   const actualProjectId = expoConfig.extra?.eas?.projectId;
+
+  if (record.appVersion && (
+    expoConfig.version !== record.appVersion ||
+    expoConfig.runtimeVersion?.policy !== 'appVersion' ||
+    (expoConfig.ios?.runtimeVersion !== undefined && expoConfig.ios.runtimeVersion?.policy !== 'appVersion') ||
+    (expoConfig.android?.runtimeVersion !== undefined && expoConfig.android.runtimeVersion?.policy !== 'appVersion')
+  )) {
+    fail(`Variant "${record.variant}" must resolve appVersion runtime "${record.appVersion}" on iOS and Android.`);
+  }
 
   if (expoConfig.slug !== record.appSlug) {
     fail(`Expo config slug mismatch. Expected "${record.appSlug}", received "${expoConfig.slug}".`);
